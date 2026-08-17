@@ -1,0 +1,23 @@
+name: Contract
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint PHP wrapper
+        run: |
+          php -l index.php
+          php -l JatsVerifyPlugin.php
+      - name: Confirm wrapper contains no private engine
+        run: |
+          grep -q 'https://jatsverify.com/api/v1/inspect' JatsVerifyPlugin.php
+          ! find . -type f -name 'gate.py' -print -quit | grep -q .
+          ! find . -type f -name '*.whl' -print -quit | grep -q .

@@ -1,0 +1,20 @@
+msgid "plugins.generic.jatsVerify.displayName"
+msgstr "JATS Verify Release Gate"
+
+msgid "plugins.generic.jatsVerify.description"
+msgstr "Checks the current JATS XML through JATS Verify before OJS publishes it."
+
+msgid "plugins.generic.jatsVerify.apiKey"
+msgstr "JATS Verify API key"
+
+msgid "plugins.generic.jatsVerify.apiKey.description"
+msgstr "Stored in OJS plugin settings and sent only to https://jatsverify.com. Leave blank to disable the release gate."
+
+msgid "plugins.generic.jatsVerify.noJats"
+msgstr "JATS Verify could not find JATS XML for this publication."
+
+msgid "plugins.generic.jatsVerify.failed"
+msgstr "JATS Verify blocked publication because the JATS release gate failed."
+
+msgid "plugins.generic.jatsVerify.unavailable"
+msgstr "JATS Verify could not complete the release gate. Try again or ask a journal manager to check the plugin connection."
