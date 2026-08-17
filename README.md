@@ -8,7 +8,7 @@ The first release checks the current JATS XML. It intentionally downgrades unres
 
 Download the release archive named `jatsVerify.tar.gz`, upload it through Website Settings, Plugins, then enable it. Open the plugin settings and save a paid `jv_live_...` API key.
 
-Use a test journal first. This preview targets OJS 3.5 and requires PHP cURL. It should not be submitted to the PKP Plugin Gallery until it passes the OJS integration test matrix and asset packaging is implemented.
+Use a test journal first. This preview targets OJS 3.5.0-5 and requires PHP cURL. Its automated contract test verifies the current publish hook and JATS repository interfaces. It should not be submitted to the PKP Plugin Gallery until it passes an installed-journal publication test and asset packaging is implemented.
 
 ## Privacy
 

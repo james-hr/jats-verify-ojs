@@ -21,3 +21,8 @@ jobs:
           grep -q 'https://jatsverify.com/api/v1/inspect' JatsVerifyPlugin.php
           ! find . -type f -name 'gate.py' -print -quit | grep -q .
           ! find . -type f -name '*.whl' -print -quit | grep -q .
+      - name: Verify OJS 3.5 API contract
+        run: |
+          git clone --quiet --depth 1 --branch 3_5_0-5 https://github.com/pkp/ojs.git /tmp/ojs
+          git -C /tmp/ojs submodule update --init --depth 1 lib/pkp
+          sh tests/ojs35-contract.sh /tmp/ojs

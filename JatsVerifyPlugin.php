@@ -15,6 +15,7 @@ use PKP\linkAction\LinkAction;
 use PKP\linkAction\request\AjaxModal;
 use PKP\plugins\GenericPlugin;
 use PKP\plugins\Hook;
+use PKP\db\DAORegistry;
 
 class JatsVerifyPlugin extends GenericPlugin
 {
@@ -88,8 +89,11 @@ class JatsVerifyPlugin extends GenericPlugin
         }
 
         try {
-            $xml = Repo::jats()->getPublicJatsContent($publication->getId(), $submission->getId());
-            if (!$xml) {
+            $genreDao = DAORegistry::getDAO('GenreDAO');
+            $genres = $genreDao->getEnabledByContextId($contextId)->toArray();
+            $jatsFile = Repo::jats()->getJatsFile($publication->getId(), $submission->getId(), $genres);
+            $xml = $jatsFile?->jatsContent;
+            if (!is_string($xml) || $xml === '') {
                 $errors['jatsVerify'] = __('plugins.generic.jatsVerify.noJats');
                 return false;
             }
